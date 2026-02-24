@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART FARM X </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Include jsPDF library for generating PDF reports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  
+    <header>
+        <div class="logo-title">
+            <img src="farmerlogo.jpg" alt="AI Farming Logo" class="logo-small">
+            <h1>AI FARMING</h1>
+        </div>
+        <nav id="main-nav-links">
+            <a href="#home" class="nav-visible">Home</a>
+            <a href="#flowcharts" class="nav-visible">Workflow</a>
+            <a href="#gallery" class="nav-visible">Gallery</a>
+            <a href="#aboutus" class="nav-visible">About Us</a>
+            <a href="#contactus" class="nav-visible">Contact Us</a>
+            <a href="login.html" class="nav-button nav-visible" style="text-decoration: none;">Login</a>
+            <a href="register.html" class="nav-button nav-visible" style="text-decoration: none;">Register</a>
+        </nav>
+    </header>
+
+    <div id="main-content">
+        <main>
+            <section id="home" class="hero-section">
+                <div class="hero-content">
+                    <h2>Welcome to AI FARMING</h2>
+                    <p>Harnessing the power of AI to drive smart, organic, and sustainable agriculture.</p>
+                    <a href="#flowcharts" class="nav-button" style="margin-top: 20px; text-decoration: none; display: inline-block;">See Our Workflow</a>
+                </div>
+            </section>
+            
+            <div class="content-wrapper">
+
+                <section id="dashboard" class="content-section-interior hidden">
+                    <h2 class="sub-header" style="color: #4CAF50;">Welcome, Farmer! 👋 Your Smart Agriculture Dashboard</h2>
+                    <p style="text-align: center; margin-bottom: 30px;">Select an option to begin leveraging AI for your farm management.</p>
+
+                    <div class="dashboard-cards-grid">
+                        <div class="dashboard-card" onclick="loadFeature('crop_suggestion')">
+                            <i class="fas fa-seedling fa-3x" style="color: #4CAF50;"></i>
+                            <h3>1. Crop Suggestion & Task Management</h3>
+                            <p>Input soil and weather data to get the best crop recommendations and weekly task schedules.</p>
+                            <button class="submit-button" style="width: auto;">Start Management</button>
+                        </div>
+                        
+                        <div class="dashboard-card" onclick="loadFeature('organic_guidance')">
+                            <i class="fas fa-leaf fa-3x" style="color: #4CAF50;"></i>
+                            <h3>2. Organic Farming Guidance</h3>
+                            <p style="color: #556B2F;">Access organic methods, pesticide-free advice, and AI video/voice guidance for your crops.</p>
+                            <button class="submit-button" style="width: auto;">Get Guidance</button>
+                        </div>
+
+                        <div class="dashboard-card" onclick="loadFeature('disease_detection')">
+                            <i class="fas fa-robot fa-3x" style="color: #FFC107;"></i>
+                            <h3>3. AI-Powered Disease Detection</h3>
+                            <p>Upload an image of an infected crop to get instant diagnosis and organic remedy recommendations.</p>
+                            <button class="submit-button" style="background-color: #FFC107; width: auto;">Detect Disease</button>
+                        </div>
+                    </div>
+                    
+                    <div id="feature-content" class="content-section-interior hidden">
+                        <!-- Feature content will be loaded here -->
+                    </div>
+                </section>
+                
+                <section id="flowcharts" class="content-section-interior workflow-section">
+                    <h2 class="sub-header">Our Smart Advisory Workflow</h2>
+                    
+                    <h3>1. Crop Suggestion & Task Management</h3>
+                    <div class="flowchart-steps">
+                        <div class="flowchart-step"><i class="fas fa-hand-pointer"></i> Farmer Enters Details</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-cloud-sun-rain"></i> System Processes Data</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-seedling"></i> ML Suggests Best Crops</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-tasks"></i> Generates Weekly Tasks</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-bell"></i> Real-time Alerts</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-mobile-alt"></i> Farmer Receives Advice</div>
+                    </div>
+                    
+                    <h3>2. Organic Farming Guidance</h3>
+                    <div class="flowchart-steps">
+                        <div class="flowchart-step"><i class="fas fa-leaf"></i> Choose Crop</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-recycle"></i> Organic Methods</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-video"></i> AI Video/Voice Guide</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-tachometer-alt"></i> Weather & Market Prices</div>
+                    </div>
+
+                    <h3>3. AI-Powered Disease Detection</h3>
+                    <div class="flowchart-steps">
+                        <div class="flowchart-step"><i class="fas fa-upload"></i> Upload Crop Image</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-robot"></i> AI Disease Detection</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-hand-holding-medical"></i> Suggest Organic Remedy</div>
+                        <i class="fas fa-arrow-right flowchart-arrow"></i>
+                        <div class="flowchart-step"><i class="fas fa-file-pdf"></i> Generate PDF Report</div>
+                    </div>
+                </section>
+
+                <section id="gallery" class="content-section-interior">
+                    <h2 class="sub-header">Farming Gallery</h2>
+                    <div class="gallery-grid">
+                        <img src="famer1.jpg" alt="Lush green fields at sunset">
+                        <img src="farmer2.jpg" alt="Red barn in a colorful field">
+                        <img src="farmer3.jpg" alt="Traditional ploughing with oxen">
+                        <img src="farmer4.jpg" alt="Farmer tilling wet land">
+                        <img src="farmer5.jpg" alt="Tractor spraying crops">
+                    </div>
+                </section>
+
+                <section id="aboutus" class="content-section-interior">
+                    <h2 class="sub-header">About AI FARMING & Indian Agriculture</h2>
+                    <p style="text-align: center;">Our mission is to empower farmers with data-driven insights to achieve sustainable and profitable harvests.</p>
+                    <div class="about-content">
+                        <div>
+                            <h3>The Importance of Smart Farming</h3>
+                            <p>Indian agriculture, the backbone of the economy, faces challenges like climate change, water scarcity, and pest attacks. **AI Farming** addresses these by leveraging **Machine Learning (ML)** and weather data to provide precise, actionable advice.</p>
+                            <p>Precision agriculture helps in the efficient use of resources like water and fertilizer, significantly reducing operational costs and environmental impact, leading to **higher profitability**.</p>
+                        </div>
+                        <div>
+                            <h3>Focus on Organic and Sustainable Methods</h3>
+                            <ul class="about-list">
+                                <li>Guidance through pesticide-free crop management.</li>
+                                <li>Suggesting natural and sustainable remedies.</li>
+                                <li>AI video/voice guidance to break language barriers.</li>
+                                <li>Connecting farmers to real-time market prices.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="contactus" class="content-section-interior">
+                    <h2 class="sub-header">Contact Us</h2>
+                    <p data-lang-key="contact_support_text" style="text-align: center;">For any queries or support, please reach out to us:</p>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope me-2"></i> Email: 
+                        <a href="mailto:NSRITWEB24@GMAIL.COM">NSRITWEB24@GMAIL.COM</a>
+                    </div>
+                    <div class="contact-detail" style="margin-top: 10px;">
+                        <i class="fas fa-phone me-2"></i> Phone: +91-9658741236
+                    </div>
+                    <p style="text-align: center; margin-top: 20px;">NSRITWEB24  - Empowering the next generation of farmers.</p>
+                </section>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 AI FARMING. All rights reserved.</p>
+        </footer>
+    <script src="script.js"></script>
+    <script>
+        // Check login status when index.html loads
+        window.addEventListener('DOMContentLoaded', function () {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            const dashboard = document.getElementById('dashboard');
+            const featureContent = document.getElementById('feature-content');
+            const navLinksContainer = document.getElementById('main-nav-links');
+
+            // All landing page sections
+            const landingSections = [
+                document.getElementById('home'),
+                document.getElementById('flowcharts'),
+                document.getElementById('gallery'),
+                document.getElementById('aboutus'),
+                document.getElementById('contactus')
+            ];
+
+            if (isLoggedIn) {
+                // User is logged in → hide landing sections, show dashboard
+                landingSections.forEach(function (section) {
+                    if (section) section.classList.add('hidden');
+                });
+
+                if (dashboard) dashboard.classList.remove('hidden');
+                if (featureContent) featureContent.classList.add('hidden');
+
+                // Update navbar to show Dashboard + Logout
+                if (navLinksContainer) {
+                    navLinksContainer.innerHTML =
+                        '<a href="#" onclick="showDashboard()">Dashboard</a>' +
+                        '<button class="nav-button" onclick="logout()">Logout</button>';
+                }
+            } else {
+                // User is NOT logged in → show landing, hide dashboard
+                landingSections.forEach(function (section) {
+                    if (section) section.classList.remove('hidden');
+                });
+
+                if (dashboard) dashboard.classList.add('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>
